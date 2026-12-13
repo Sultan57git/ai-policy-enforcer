@@ -1,0 +1,39 @@
+name: AI Policy Enforcer
+description: Check pull requests against the project's AI contribution policy. Zero-config for ai-policy.dev policies.
+author: Sultan57git
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  token:
+    description: Token used to read the policy and pull request and to comment.
+    default: ${{ github.token }}
+  policy:
+    description: Use this policy instead of the repository's, e.g. "human-voice@1.0.0" or "forbids=agents;requires=guidelines".
+    default: ''
+  policy-path:
+    description: Read the policy from this file instead of searching AI_POLICY.md and CONTRIBUTING.md.
+    default: ''
+  comment:
+    description: Post (and keep updated) one comment with the result when something is found.
+    default: 'true'
+  label:
+    description: Add this label when the pull request does not match the policy, and remove it when it does.
+    default: ''
+  fail-on:
+    description: Fail the check on "violation" or "notice". The default, "never", only reports.
+    default: never
+  check-maintainers:
+    description: Also check pull requests from owners, members and collaborators. Off by default, because contribution policies are written for outside contributors.
+    default: 'false'
+  ignore-authors:
+    description: Comma-separated logins to skip, such as dependabot[bot].
+    default: ''
+outputs:
+  result:
+    description: pass, notice, violation, no-policy or skipped.
+  violations:
+    description: Number of rules the pull request does not match.
+runs:
+  using: node24
+  main: src/action-entry.js

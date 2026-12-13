@@ -1,0 +1,39 @@
+{
+  "name": "ai-policy-enforcer",
+  "version": "0.1.0",
+  "description": "Check pull requests against a project's AI contribution policy. Zero-config for ai-policy.dev policies. GitHub Action, CLI and Claude Code hook.",
+  "type": "module",
+  "bin": {
+    "ai-policy-enforcer": "bin/ai-policy-enforcer.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "ai-policy",
+    "github-action",
+    "pull-request",
+    "open-source",
+    "maintainers",
+    "claude-code",
+    "hook"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sultan57git/ai-policy-enforcer.git"
+  },
+  "license": "MIT"
+}
