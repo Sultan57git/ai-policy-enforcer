@@ -16,9 +16,9 @@ GITHUB_TOKEN=... node scripts/real-world.js vitest-dev/vitest TanStack/query net
 | --- | --- |
 | pass | 146 |
 | notice | 5 |
-| violation | 1 |
+| does not match | 1 |
 
-| Repository | Policy found | pass | notice | violation | skipped |
+| Repository | Policy found | pass | notice | does not match | skipped |
 | --- | --- | --- | --- | --- | --- |
 | vitest-dev/vitest | Human Voice (link) | 14 | | | 26 |
 | TanStack/query | Human Voice (text) | 5 | | | 35 |
@@ -33,16 +33,16 @@ GITHUB_TOKEN=... node scripts/real-world.js vitest-dev/vitest TanStack/query net
 
 ## Every finding
 
-Each finding is an exact match on text that is really in the pull request; #7792 was also read by hand. Whether a finding mattered is the maintainers' call: two of these pull requests were merged anyway.
+Each finding is an exact match on text that is really in the pull request; the one that did not match its policy was also read by hand. Whether a finding mattered is the maintainers' call: two of these pull requests were merged anyway.
 
-| Pull request | State | Finding |
-| --- | --- | --- |
-| [dubzzz/fast-check#7792](https://github.com/dubzzz/fast-check/pull/7792) | closed | **violation**, forbids `ai-disclosure`: `Assisted-by: Claude Code` trailer and an AI note, under a policy that asks for no notes about AI tools |
-| [sqlfluff/sqlfluff#9461](https://github.com/sqlfluff/sqlfluff/pull/9461) | merged | notice, forbids `raw-ai-output`: Claude Code's stock footer in the description |
-| [usekaneo/kaneo#2359](https://github.com/usekaneo/kaneo/pull/2359) | merged | notice, forbids `raw-ai-output`: Claude Code's stock footer in the description |
-| [GEWIS/sudosos#127](https://github.com/GEWIS/sudosos/pull/127) | closed | notice, forbids `raw-ai-output`: Claude Code's stock footer in the description |
-| [netbox-community/netbox#23977](https://github.com/netbox-community/netbox/pull/23977) | closed | notice, requires `guidelines`: none of 4 checklist items ticked |
-| [FallingColors/HexMod#1328](https://github.com/FallingColors/HexMod/pull/1328) | closed | notice, requires `guidelines`: none of 6 checklist items ticked |
+The pull requests and their authors are not named here. They were opened in good faith under other projects' rules, and this run was a test of this tool, not a review of their work.
+
+| Policy | Result | Rule | What was found | Pull requests |
+| --- | --- | --- | --- | --- |
+| Human Responsible | does not match | forbids `ai-disclosure` | an `Assisted-by: Claude Code` trailer and a note about AI use, under a policy that asks for no notes about AI tools | 1 |
+| Human Voice | notice | forbids `raw-ai-output` | Claude Code's stock footer in the description | 3 |
+| Human Voice | notice | requires `guidelines` | none of 4 checklist items ticked | 1 |
+| Human Responsible | notice | requires `guidelines` | none of 6 checklist items ticked | 1 |
 
 ## What changed because of this run
 

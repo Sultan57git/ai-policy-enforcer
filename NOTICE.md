@@ -9,5 +9,7 @@ Copyright (c) 2026 ai-policy.dev Authors. The full license is in
 `test/fixtures/*.AI_POLICY.md` are the AI policy files of the named projects
 (Vitest, TanStack Query, NetBox, sqlfluff, fast-check, Kaneo), copied as test
 input on 2026-12-13. They are based on the ai-policy.dev policies above.
+Each stays under its project's license (MIT, or Apache-2.0 for NetBox); the
+full texts, and NetBox's NOTICE, are in `test/fixtures/LICENSES.md`.
 
 This project is not affiliated with ai-policy.dev or with those projects.
