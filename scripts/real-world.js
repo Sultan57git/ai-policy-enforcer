@@ -41,7 +41,7 @@ if (args.includes('--json')) {
   for (const r of rows) tally[r.result] = (tally[r.result] ?? 0) + 1;
   console.log(`Checked ${rows.length} closed pull requests in ${repos.length} repositories:`, tally);
   for (const r of rows.filter((r) => r.result !== 'pass')) {
-    console.log(`\n${r.repo}#${r.number} (${r.merged ? 'merged' : 'closed'}, ${r.author}): ${r.result}`);
+    console.log(`\n${r.repo}#${r.number} (${r.merged ? 'merged' : 'closed'}): ${r.result}`);
     for (const f of r.findings) console.log('  ' + f.slice(0, 220));
   }
 }

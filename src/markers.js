@@ -84,6 +84,17 @@ export const MARKERS = [
   // Amp
   { id: 'amp-trailer', tool: 'Amp', kind: 'trailer', pattern: /^(?:co-authored-by:[^<\n]*<amp@ampcode\.com>|amp-thread-id:\s*https:\/\/ampcode\.com\/threads\/)/im, source: 'https://ampcode.com/docs/threads' },
 
+  // Lovable: syncs commits to GitHub as lovable-dev[bot] (author name gpt-engineer-app[bot]),
+  // adds an X-Lovable-Edit-ID trailer, and credits itself as a co-author on some commits.
+  {
+    id: 'lovable-trailer',
+    tool: 'Lovable',
+    kind: 'trailer',
+    pattern: /^(?:co-authored-by:[^<\n]*<[^>\n]*(?:lovable-dev|gpt-engineer-app)\[bot\]@users\.noreply\.github\.com>|x-lovable-edit-id:\s*\S+)/im,
+    source: 'https://github.com/SkyCD/SkyCD/commit/d9af8e8a4899e1bb4c858db9c53d36f913f25bff',
+  },
+  { id: 'lovable-agent', tool: 'Lovable', kind: 'agent', pattern: /^(?:lovable-dev\[bot\]|gpt-engineer-app\[bot\]|\d+\+(?:lovable-dev|gpt-engineer-app)\[bot\]@users\.noreply\.github\.com)$/i, source: 'https://github.com/jbyh/Reim/commit/9dc0fd1bd04e5ec0900c4faed8007a9f1264a2fc' },
+
   // Sweep and CodeRabbit open pull requests themselves.
   { id: 'sweep-agent', tool: 'Sweep', kind: 'agent', pattern: /^sweep-(?:nightly|ai-deprecated)\[bot\]$/i, source: 'https://github.com/sweepai/sweep/pulls' },
   { id: 'coderabbit-agent', tool: 'CodeRabbit', kind: 'agent', pattern: /^coderabbitai\[bot\]$/i, source: 'https://github.com/rajadilipkolli/retailstore-spec-driven/pull/126' },
@@ -140,7 +151,10 @@ export function findSignals(pr) {
 const DISCLOSURE = [
   /^#{1,6}\s*(?:ai|llm)\b[^\n]*(?:disclosure|use|usage|assistance|tools?)\b/im,
   /^\s*(?:ai|llm)\s+(?:disclosure|use|usage|assistance|tools?(?:\s+used)?)\s*[:\-]/im,
-  /\b(?:used|using|with the help of|assisted by|written with|generated (?:with|by))\s+(?:an?\s+)?(?:ai\b|llm\b|chatgpt|claude|copilot|cursor|gemini|codex|aider|devin)/i,
+  /\b(?:used|using|with the help of|assisted by|written with|generated (?:with|by))\s+(?:an?\s+)?(?:ai|llm|chatgpt|claude|copilot|gemini|codex|aider|devin|lovable)\b/i,
+  // "cursor" is also an everyday programming word ("using cursor pagination"),
+  // so only the capitalised tool name counts, and not before a programming noun.
+  /\b(?:[Uu]sed|[Uu]sing|[Ww]ith the help of|[Aa]ssisted by|[Ww]ritten with|[Gg]enerated (?:with|by))\s+Cursor\b(?![\s-]+(?:pagination|paging|position|movement|keys?|based|style|api|row|rows|offset|token|value|query|queries|object|objects)\b)/,
   /\bno\s+(?:ai|llm)(?:\s+tools?)?\s+(?:was|were)\s+used\b/i,
   /\b(?:i|we)\s+did(?:\s+not|n't)\s+use\s+(?:any\s+)?(?:ai|llm)/i,
 ];

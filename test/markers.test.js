@@ -23,6 +23,9 @@ const CASES = [
   ['openhands-trailer', commit('x\n\nCo-authored-by: openhands <openhands@all-hands.dev>')],
   ['jules-footer', { body: '*PR created automatically by Jules for task [1](https://jules.google.com/task/1) started by @u*' }],
   ['amp-trailer', commit('x\n\nAmp-Thread-ID: https://ampcode.com/threads/T-0000')],
+  ['lovable-trailer', commit('x\n\nCo-authored-by: Lovable <159125892+lovable-dev[bot]@users.noreply.github.com>')],
+  ['lovable-trailer', commit('x\n\nX-Lovable-Edit-ID: edt-725548a2-a6b1-4d81-b79b-7d74ccbcb0c9')],
+  ['lovable-agent', commit('x', { authorLogin: 'lovable-dev[bot]', authorName: 'gpt-engineer-app[bot]' })],
   ['assisted-by-trailer', commit('x\n\nAssisted-by: Claude Code')],
 ];
 
@@ -31,7 +34,7 @@ for (const [id, pr] of CASES) {
 }
 
 test('agent accounts', () => {
-  for (const login of ['Copilot', 'devin-ai-integration[bot]', 'google-labs-jules[bot]', 'cursor[bot]', 'claude[bot]', 'openhands-agent', 'coderabbitai[bot]']) {
+  for (const login of ['Copilot', 'devin-ai-integration[bot]', 'google-labs-jules[bot]', 'cursor[bot]', 'claude[bot]', 'openhands-agent', 'coderabbitai[bot]', 'lovable-dev[bot]', 'gpt-engineer-app[bot]']) {
     assert.ok(isAgentLogin(login), login);
   }
   for (const login of ['renovate[bot]', 'dependabot[bot]', 'copilot-fan', 'octocat']) assert.ok(!isAgentLogin(login), login);
@@ -50,4 +53,19 @@ test('ordinary text is not flagged', () => {
 
 test('every marker has a source link', () => {
   for (const m of MARKERS) assert.match(m.source, /^https:\/\//, m.id);
+});
+
+test('cursor as a programming word is not an AI note', () => {
+  for (const body of [
+    'Switch the list endpoint to using cursor pagination.',
+    'Using cursor-based paging instead of offsets.',
+    'This uses Cursor pagination for the feed.',
+    'Fixed the bug by using cursors from the driver.',
+  ]) assert.deepEqual(findDisclosure({ body }), [], body);
+});
+
+test('Cursor the tool is still an AI note', () => {
+  for (const body of ['I used Cursor to write the tests.', 'Written with Cursor and checked by hand.', 'Generated with Lovable.']) {
+    assert.equal(findDisclosure({ body }).length, 1, body);
+  }
 });

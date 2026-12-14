@@ -28,9 +28,9 @@ AI contribution policies mix rules a machine can see with rules only a person ca
 
 ## Tested on real pull requests
 
-`scripts/real-world.js` runs the check, read-only, on recent closed pull requests of projects that use ai-policy.dev policies. Nothing is posted. On 2026-12-13, of 152 checked pull requests in ten repositories, 146 passed, 5 got a notice and 1 a violation; [docs/real-world.md](docs/real-world.md) lists every finding, so you can judge the false-positive rate yourself.
+`scripts/real-world.js` runs the check, read-only, on recent closed pull requests of projects that use ai-policy.dev policies. Nothing is posted. On 2026-12-13, of 152 checked pull requests in ten repositories, 146 passed, 5 got a notice and 1 did not match the policy; [docs/real-world.md](docs/real-world.md) lists every kind of finding, so you can judge the false-positive rate yourself. It does not name the pull requests or their authors: the run was a test of this tool, not a review of anyone's work.
 
-One example: [fast-check #7792](https://github.com/dubzzz/fast-check/pull/7792) added `Assisted-by: Claude Code` and an AI note, under fast-check's Human Responsible policy, which asks contributors not to add notes about AI tools. The tool reports it; the pull request was closed without merging.
+One example: a commit with an `Assisted-by: Claude Code` trailer and a note about AI use, in a project whose policy asks contributors not to add notes about AI tools. The tool reports the trailer and the note as not matching that policy.
 
 ## Use it as a GitHub Action
 
